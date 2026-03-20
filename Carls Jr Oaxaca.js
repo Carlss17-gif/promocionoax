@@ -5,7 +5,7 @@ const mysupabase = createClient(
 )
 window.registrar = async function () {
 
-  const nombre = document.getElementById("nombre").value
+const nombre = document.getElementById("nombre").value
 const celular = document.getElementById("celular").value
 const email = document.getElementById("email").value
 const password = document.getElementById("password").value
@@ -15,8 +15,6 @@ alert("Completa todos los campos")
 return
 }
 
-
-// verificar contraseña
 const { data: codigos,error } = await mysupabase
 .from("codigos")
 .select("*")
@@ -36,8 +34,6 @@ alert("Esta contraseña ya fue utilizada")
 return
 }
 
-
-// guardar usuario
 await mysupabase.from("invitados").insert({
 nombre,
 celular,
@@ -47,7 +43,6 @@ password_usado:password
 
 console.log(error)
 
-// bloquear contraseña
 await mysupabase
 .from("codigos")
 .update({usado:true})
